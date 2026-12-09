@@ -1,0 +1,11 @@
+# Serveur LiveKit (SFU) en mode développement.
+# Clés de dev : API key = devkey, API secret = secret
+services:
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --dev --bind 0.0.0.0
+    ports:
+      - "7880:7880"          # API + WebSocket de signalisation
+      - "7881:7881"          # WebRTC via TCP (secours)
+      - "7882:7882/udp"      # WebRTC via UDP (médias)
+    restart: unless-stopped
